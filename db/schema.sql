@@ -1,7 +1,4 @@
 -- Platelist database schema
--- Run from the project folder:
---   psql -U postgres -d platelist -f db/schema.sql
---
 -- Keep this order: each table links to tables above it.
 
 
