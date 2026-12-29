@@ -1,5 +1,6 @@
 const express = require('express');
 const pool = require('./db/pool');
+const { z } = require('zod'); 
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -17,9 +18,18 @@ app.get('/test-db', async (req,res) => {
 app.get('/signup',(req,res) => {
   res.render('signup');
 })
-
+const signupRules = z.object({
+  username: z.string().trim().toLowerCase().min(3, 'Username must be at least 3 characters').max(20, 'Username must be at most 20 characters'),
+  password: z.string().min(8, 'password is too short').max(72,'password must be at most 72 characters'),//limit is 72 because bcrypt ignores anything after 72 bytes
+  email: z.email('Enter a valid email').toLowerCase(),
+});
 app.post('/signup', (req, res) => {
-  res.json({ username: req.body.username, email: req.body.email });
+  const result = signupRules.safeParse(req.body);
+
+  if(!result.success) {
+    return res.status(400).json(result.error.issues);
+  }
+  res.json({ username: result.data.username, email: result.data.email });
 });
 
 
