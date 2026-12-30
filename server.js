@@ -34,12 +34,21 @@ app.post('/signup', async (req, res) => {
   const { username, email, password } = result.data;
   const passwordHash = await bcrypt.hash(password, 10);
 
+  try {
   const saved = await pool.query(
     'INSERT INTO users (username, email, password_hash) VALUES ($1, $2, $3) RETURNING id, username',
     [username, email, passwordHash]
   );
-
   res.status(201).json(saved.rows[0]);
+} catch (err) {
+  if (err.constraint === 'users_username_key') {
+    return res.status(409).json({ error: 'This username is already taken!' });
+  }
+  if (err.constraint === 'users_email_key') {
+    return res.status(409).json({ error: 'This email is already used!' });//someone already signed up with this email or username
+  }
+  throw err;
+}
 });
 
 
