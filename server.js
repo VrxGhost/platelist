@@ -2,11 +2,25 @@ const express = require('express');
 const pool = require('./db/pool');
 const { z } = require('zod'); 
 const bcrypt = require('bcrypt');
+const session = require('express-session');
+const PgSession = require('connect-pg-simple')(session);
 
 const app = express();
 app.set('view engine', 'ejs');
 app.use(express.urlencoded());
 app.use(express.static('public'));
+
+app.use(session({
+  store: new PgSession({ pool: pool }),
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+  },
+}));
 
 app.get('/', (req, res) => {
   res.send('Platelist is running');
