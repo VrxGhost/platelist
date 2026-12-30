@@ -57,7 +57,35 @@ app.post('/signup', async (req, res) => {
   throw err;
 }
 });
+const loginRules = z.object({
+  username: z.string().trim().toLowerCase(),
+  password: z.string().min(1, 'Enter your password'),
+});
 
+app.post('/login', async (req, res) => {
+  const result2 = loginRules.safeParse(req.body);
+  if (!result2.success) {
+    return res.status(400).json({ error: result2.error.issues[0].message });
+  }
+
+  const { username, password } = result2.data;
+  const found = await pool.query(
+    'SELECT id, username, password_hash FROM users WHERE username = $1',
+    [username]
+  );
+  const user = found.rows[0];
+
+  if (!user) {
+    return res.status(401).json({ error: 'Wrong username or password' });
+  }
+
+  const paswordIsRight = await bcrypt.compare(password, user.password_hash);
+  if (!paswordIsRight) {
+    return res.status(401).json({ error: 'Wrong username or password' });
+  }
+
+  res.json({ id: user.id, username: user.username });
+});
 
 const port = process.env.PORT || 3000;//checks if some port is given or not if not then use 3000
 app.listen(port, () => {
