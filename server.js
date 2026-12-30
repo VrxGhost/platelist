@@ -21,7 +21,7 @@ app.get('/signup',(req,res) => {
   res.render('signup');
 })
 const signupRules = z.object({
-  username: z.string().trim().toLowerCase().min(3, 'Username must be at least 3 characters').max(20, 'Username must be at most 20 characters'),
+  username: z.string().trim().toLowerCase().min(3, 'Username must be at least 3 characters').max(20, 'Username must be at most 20 characters').regex(/^[a-z0-9_]+$/, 'Use only letters, numbers and _ in your username'),
   password: z.string().min(8, 'Password is too short').max(72,'Password must be at most 72 characters'),//limit is 72 because bcrypt ignores anything after 72 bytes
   email: z.email('Enter a valid email').toLowerCase(),
 });
