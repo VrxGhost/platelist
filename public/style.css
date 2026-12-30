@@ -1,0 +1,133 @@
+/* Colours used on every page. Change them here once. */
+:root {
+  --green: #0f4f41;
+  --yellow: #ffc52e;
+  --text: #17231f;
+  --muted: #55645e;
+  --line: #a9b7b1;
+  --page: #edf2ef;
+  --white: #ffffff;
+  --red: #a3201d;
+  --red-light: #fdeceb;
+}
+
+/* Basics */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+/* Green bar at the top */
+.topbar {
+  padding: 16px 24px;
+  background: var(--green);
+  border-bottom: 4px solid var(--yellow);
+}
+
+.logo {
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* White box that holds a form */
+.form-page {
+  max-width: 440px;
+  margin: 48px auto;
+  padding: 32px;
+  background: var(--white);
+  border-radius: 8px;
+}
+
+.intro {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+/* Form */
+label {
+  display: block;
+  margin: 20px 0 6px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+}
+
+.hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f2b50f;
+}
+
+/* Shows which box or button is selected when using the keyboard */
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.topbar a:focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* Red message, for example when a username is taken */
+.error {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  background: var(--red-light);
+  color: var(--red);
+}
+
+/* Phones: the white box fills the screen */
+@media (max-width: 500px) {
+  body {
+    background: var(--white);
+  }
+
+  .form-page {
+    margin: 0;
+    padding: 24px;
+  }
+}
