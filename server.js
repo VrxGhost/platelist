@@ -119,16 +119,16 @@ app.post('/login', async (req, res) => {
   res.redirect('/');
 });
 
-app.get('/me', async (req,res)=>{
-  if(!req.session.userId){
-    return res.status(401).json({error: 'Not Logged in'})
-  }
-  const found1 = await pool.query(
-    'SELECT id, username FROM users WHERE id = $1',
-    [req.session.userId]
-  );
-  res.json(found1.rows[0]);
-})
+
+app.post('/logout', (req, res, next) => {
+  // destroy deletes the row in the session table, then runs this function
+  req.session.destroy((err) => {
+    if (err) return next(err);
+
+    res.clearCookie('connect.sid');
+    res.redirect('/');
+  });
+});
 
 const port = process.env.PORT || 3000;//checks if some port is given or not if not then use 3000
 app.listen(port, () => {
