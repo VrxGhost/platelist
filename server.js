@@ -22,8 +22,18 @@ app.use(session({
   },
 }));
 
-app.get('/', (req, res) => {
-  res.send('Platelist is running');
+app.get('/', async (req, res) => {
+  let user; // stays empty if nobody is logged in
+
+  if (req.session.userId) {
+    const found = await pool.query(
+      'SELECT id, username FROM users WHERE id = $1',
+      [req.session.userId]
+    );
+    user = found.rows[0];
+  }
+
+  res.render('home', { user });
 });
 
 app.get('/test-db', async (req,res) => {
@@ -58,7 +68,8 @@ app.post('/signup', async (req, res) => {
     'INSERT INTO users (username, email, password_hash) VALUES ($1, $2, $3) RETURNING id, username',
     [username, email, passwordHash]
   );
-  res.status(201).json(saved.rows[0]);
+  req.session.userId = saved.rows[0].id;
+  res.redirect('/');
 } catch (err) {
   if (err.constraint === 'users_username_key') {
     return res.status(409).render( 'signup', {error: 'this username is taken!',email});
@@ -105,7 +116,7 @@ app.post('/login', async (req, res) => {
     return res.status(401).render('login', { error: 'Wrong username or password', username });
   }
   req.session.userId = user.id;
-  res.json({ id: user.id, username: user.username });
+  res.redirect('/');
 });
 
 app.get('/me', async (req,res)=>{

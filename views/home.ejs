@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platelist</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">Platelist</a>
+
+    <nav class="menu">
+      <% if (locals.user) { %>
+        <span><%= user.username %></span>
+        <form action="/logout" method="POST">
+          <button type="submit" class="menu-button">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/signup">Sign up</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main class="home">
+    <% if (locals.user) { %>
+      <h1>Hello, <%= user.username %></h1>
+      <p class="intro">You're logged in.</p>
+    <% } else { %>
+      <h1>Good food in Kolkata, rated by people who eat there</h1>
+      <p class="intro">Rate places, write short reviews, and share lists like "best meals under ₹150".</p>
+      <a class="main-link" href="/signup">Create your account</a>
+    <% } %>
+  </main>
+</body>
+</html>

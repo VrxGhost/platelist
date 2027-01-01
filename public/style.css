@@ -33,6 +33,10 @@ h1 {
 
 /* Green bar at the top */
 .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   padding: 16px 24px;
   background: var(--green);
   border-bottom: 4px solid var(--yellow);
@@ -43,6 +47,53 @@ h1 {
   font-size: 22px;
   font-weight: 700;
   text-decoration: none;
+}
+
+/* Links on the right side of the green bar */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--white);
+}
+
+.menu a {
+  color: var(--white);
+}
+
+.menu form {
+  margin: 0;
+}
+
+.menu-button {
+  width: auto;
+  margin: 0;
+  padding: 6px 14px;
+}
+
+/* Home page */
+.home {
+  max-width: 720px;
+  margin: 64px auto;
+  padding: 0 24px;
+}
+
+.home h1 {
+  font-size: 36px;
+}
+
+.main-link {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-link:hover {
+  background: #f2b50f;
 }
 
 /* White box that holds a form */
