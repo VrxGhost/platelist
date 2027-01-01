@@ -76,10 +76,17 @@ const loginRules = z.object({
   password: z.string().min(1, 'Enter your password'),
 });
 
+app.get('/login', (req, res) => {
+  res.render('login');
+});
+
 app.post('/login', async (req, res) => {
   const result2 = loginRules.safeParse(req.body);
   if (!result2.success) {
-    return res.status(400).json({ error: result2.error.issues[0].message });
+    return res.status(400).render('login', {
+      error: result2.error.issues[0].message,
+      username: req.body.username,
+    });
   }
 
   const { username, password } = result2.data;
@@ -90,20 +97,20 @@ app.post('/login', async (req, res) => {
   const user = found.rows[0];
 
   if (!user) {
-    return res.status(401).json({ error: 'Wrong username or password' });
+    return res.status(401).render('login', { error: 'Wrong username or password', username });
   }
 
   const paswordIsRight = await bcrypt.compare(password, user.password_hash);
   if (!paswordIsRight) {
-    return res.status(401).json({ error: 'Wrong username or password' });
+    return res.status(401).render('login', { error: 'Wrong username or password', username });
   }
   req.session.userId = user.id;
-   res.json({ id: user.id, username: user.username });
+  res.json({ id: user.id, username: user.username });
 });
 
 app.get('/me', async (req,res)=>{
   if(!req.session.userId){
-    return res.status(401).json({error: "Not Logged in"})
+    return res.status(401).json({error: 'Not Logged in'})
   }
   const found1 = await pool.query(
     'SELECT id, username FROM users WHERE id = $1',

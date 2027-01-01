@@ -28,11 +28,22 @@
       <input type="email" id="email" name="email" value="<%= locals.email || '' %>" autocomplete="email" required>
 
       <label for="password">Password</label>
-      <input type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-hint" required>
+      <div class="password-box">
+        <input type="password" id="password" name="password" autocomplete="new-password" aria-describedby="password-hint" required>
+        <button type="button" class="eye" id="eye" aria-label="Show password">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line class="slash" x1="4" y1="20" x2="20" y2="4"></line>
+          </svg>
+        </button>
+      </div>
       <p class="hint" id="password-hint">At least 8 characters</p>
 
       <button type="submit">Sign up</button>
     </form>
   </main>
+
+  <script src="/show-password.js"></script>
 </body>
 </html>
