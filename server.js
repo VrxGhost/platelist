@@ -97,9 +97,20 @@ app.post('/login', async (req, res) => {
   if (!paswordIsRight) {
     return res.status(401).json({ error: 'Wrong username or password' });
   }
-
-  res.json({ id: user.id, username: user.username });
+  req.session.userId = user.id;
+   res.json({ id: user.id, username: user.username });
 });
+
+app.get('/me', async (req,res)=>{
+  if(!req.session.userId){
+    return res.status(401).json({error: "Not Logged in"})
+  }
+  const found1 = await pool.query(
+    'SELECT id, username FROM users WHERE id = $1',
+    [req.session.userId]
+  );
+  res.json(found1.rows[0]);
+})
 
 const port = process.env.PORT || 3000;//checks if some port is given or not if not then use 3000
 app.listen(port, () => {
