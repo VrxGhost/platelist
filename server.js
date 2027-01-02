@@ -211,6 +211,25 @@ return res.status(400).render('new-list', {
   res.redirect('/lists/' + saved.rows[0].id);
 });
 
+app.post('/lists/:id/delete', requireLogin, async (req, res) => {
+  const id = idRule.safeParse(req.params.id);
+
+  if (!id.success) {
+    return res.status(404).send('List not found');
+  }
+
+  const deleted = await pool.query(
+    'DELETE FROM lists WHERE id = $1 AND user_id = $2',
+    [id.data, req.session.userId]
+  );
+
+  if (deleted.rowCount === 0) {
+    return res.status(404).send('List not found');
+  }
+
+  res.redirect('/');
+});
+
 const port = process.env.PORT || 3000;//checks if some port is given or not if not then use 3000
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
