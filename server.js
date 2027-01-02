@@ -49,7 +49,7 @@ const signupRules = z.object({
   password: z.string().min(8, 'Password is too short').max(72,'Password must be at most 72 characters'),//limit is 72 because bcrypt ignores anything after 72 bytes
   email: z.email('Enter a valid email').toLowerCase(),
 });
-app.post('/signup', async (req, res) => {
+app.post('/signup', async (req, res,next) => {
   const result = signupRules.safeParse(req.body);
 
   if(!result.success) {
@@ -68,8 +68,11 @@ app.post('/signup', async (req, res) => {
     'INSERT INTO users (username, email, password_hash) VALUES ($1, $2, $3) RETURNING id, username',
     [username, email, passwordHash]
   );
+  req.session.regenerate((err) => {
+    if (err) return next(err);
   req.session.userId = saved.rows[0].id;
   res.redirect('/');
+  });
 } catch (err) {
   if (err.constraint === 'users_username_key') {
     return res.status(409).render( 'signup', {error: 'this username is taken!',email});
@@ -91,7 +94,7 @@ app.get('/login', (req, res) => {
   res.render('login');
 });
 
-app.post('/login', async (req, res) => {
+app.post('/login', async (req, res, next) => {
   const result2 = loginRules.safeParse(req.body);
   if (!result2.success) {
     return res.status(400).render('login', {
@@ -115,8 +118,13 @@ app.post('/login', async (req, res) => {
   if (!paswordIsRight) {
     return res.status(401).render('login', { error: 'Wrong username or password', username });
   }
-  req.session.userId = user.id;
-  res.redirect('/');
+
+  req.session.regenerate((err) => {
+    if (err) return next(err);
+
+    req.session.userId = user.id;
+    res.redirect('/');
+  });
 });
 
 
