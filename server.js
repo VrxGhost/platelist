@@ -4,6 +4,8 @@ const { z } = require('zod');
 const bcrypt = require('bcrypt');
 const session = require('express-session');
 const PgSession = require('connect-pg-simple')(session);
+const { rateLimit } = require('express-rate-limit');
+
 
 const app = express();
 app.set('view engine', 'ejs');
@@ -94,7 +96,16 @@ app.get('/login', (req, res) => {
   res.render('login');
 });
 
-app.post('/login', async (req, res, next) => {
+const loginLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,      // 15 minutes, in milliseconds
+  limit: 5,                 // how many tries
+  skipSuccessfulRequests: true,  // count only failed tries
+  handler: (req, res) => {
+    return res.status(429).render( 'login', {error: 'please wait for sometime before you try again'});
+  },
+});
+
+app.post('/login', loginLimit, async (req, res, next) => {
   const result2 = loginRules.safeParse(req.body);
   if (!result2.success) {
     return res.status(400).render('login', {
