@@ -117,13 +117,19 @@ label {
   font-weight: 600;
 }
 
-input {
+input,
+textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--text);
   font: inherit;
+}
+
+/* The corner can be dragged up and down, but not sideways */
+textarea {
+  resize: vertical;
 }
 
 .hint {
@@ -207,6 +213,7 @@ input::-ms-reveal {
 /* Shows which box or button is selected when using the keyboard */
 a:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 2px;

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a list | Platelist</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">Platelist</a>
+  </header>
+
+  <main class="form-page">
+    <h1>Create a list</h1>
+    <p class="intro">Group your favourite places and share them with a link.</p>
+
+    <% if (locals.error) { %>
+      <p class="error" role="alert"><%= error %></p>
+    <% } %>
+
+    <form action="/lists" method="POST">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="<%= locals.title || '' %>" aria-describedby="title-hint" required>
+      <p class="hint" id="title-hint">For example: Best meals under ₹150. At least 10 characters</p>
+
+      <label for="description">Description (optional)</label>
+      <textarea id="description" name="description" rows="4"><%= locals.description || '' %></textarea>
+
+      <button type="submit">Create list</button>
+    </form>
+  </main>
+</body>
+</html>

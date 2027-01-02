@@ -24,6 +24,14 @@ app.use(session({
   },
 }));
 
+// runs before routes that need a logged-in user
+function requireLogin(req, res, next) {
+  if (!req.session.userId) {
+    return res.redirect('/login');
+  }
+  next();
+}
+
 app.get('/', async (req, res) => {
   let user; // stays empty if nobody is logged in
 
@@ -147,6 +155,35 @@ app.post('/logout', (req, res, next) => {
     res.clearCookie('connect.sid');
     res.redirect('/');
   });
+});
+
+const listRules = z.object({
+  title: z.string().trim().min(10, 'The title is too short').max(250, 'Maximum length of title is reached'),
+  description: z.string().trim().max(1500, 'maximum description length is reached').optional(),
+});
+
+app.get('/lists/new', requireLogin, (req, res) => {
+  res.render('new-list');
+});
+
+app.post('/lists', requireLogin, async (req, res) => {
+  const result = listRules.safeParse(req.body);
+
+  if (!result.success) {
+return res.status(400).render('new-list', {
+  error: result.error.issues[0].message,
+  title: req.body.title,
+  description: req.body.description,
+});  }
+
+  const { title, description } = result.data;
+
+  const saved = await pool.query(
+    'INSERT INTO lists (user_id, title, description) VALUES ($1, $2, $3) RETURNING id',
+    [req.session.userId, title, description || null]
+  );
+
+  res.redirect('/lists/' + saved.rows[0].id);
 });
 
 const port = process.env.PORT || 3000;//checks if some port is given or not if not then use 3000
