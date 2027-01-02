@@ -96,6 +96,40 @@ h1 {
   background: #f2b50f;
 }
 
+/* Page that shows one list */
+.list-page {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 32px;
+  background: var(--white);
+  border-radius: 8px;
+  overflow-wrap: anywhere; /* breaks a very long word so it stays in the box */
+}
+
+.list-owner {
+  margin: 0;
+  color: var(--muted);
+}
+
+.list-owner strong {
+  color: var(--green);
+}
+
+.list-description {
+  margin: 20px 0 0;
+  white-space: pre-line; /* keeps the new lines the user typed */
+}
+
+/* Shown when there is nothing to list */
+.empty {
+  margin: 28px 0 0;
+  padding: 28px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* White box that holds a form */
 .form-page {
   max-width: 440px;
@@ -239,7 +273,8 @@ button:focus-visible {
     background: var(--white);
   }
 
-  .form-page {
+  .form-page,
+  .list-page {
     margin: 0;
     padding: 24px;
   }

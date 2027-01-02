@@ -26,7 +26,8 @@
   <main class="home">
     <% if (locals.user) { %>
       <h1>Hello, <%= user.username %></h1>
-      <p class="intro">You're logged in.</p>
+      <p class="intro">Make a list of your favourite places and share it with a link.</p>
+      <a class="main-link" href="/lists/new">Create a list</a>
     <% } else { %>
       <h1>Good food in Kolkata, rated by people who eat there</h1>
       <p class="intro">Rate places, write short reviews, and share lists like "best meals under ₹150".</p>

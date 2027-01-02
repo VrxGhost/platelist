@@ -166,6 +166,31 @@ app.get('/lists/new', requireLogin, (req, res) => {
   res.render('new-list');
 });
 
+const idRule = z.coerce.number().int().positive().max(2147483647);
+
+app.get('/lists/:id', async (req, res) => {
+  const id = idRule.safeParse(req.params.id);
+
+  if (!id.success) {
+    return res.status(404).send('List not found');
+  }
+
+  const found = await pool.query(
+    `SELECT lists.id, lists.title, lists.description, users.username
+     FROM lists
+     JOIN users ON users.id = lists.user_id
+     WHERE lists.id = $1`,
+    [id.data]
+  );
+  const list = found.rows[0];
+
+  if (!list) {
+    return res.status(404).send('List not found');
+  }
+
+  res.render('list',{list});
+});
+
 app.post('/lists', requireLogin, async (req, res) => {
   const result = listRules.safeParse(req.body);
 
